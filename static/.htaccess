@@ -113,6 +113,10 @@ RedirectMatch 410 ^/author(/.*)?$
     <FilesMatch "\.(webp|jpe?g|png|gif|svg|ico|woff2)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
+    # Sitemaps, robots i manifest: revalidar cada hora
+    <FilesMatch "(sitemap.*\.xml|robots\.txt|site\.webmanifest)$">
+        Header set Cache-Control "public, max-age=3600, must-revalidate"
+    </FilesMatch>
 </IfModule>
 
 <IfModule mod_expires.c>
@@ -121,6 +125,8 @@ RedirectMatch 410 ^/author(/.*)?$
     ExpiresByType image/jpeg        "access plus 1 year"
     ExpiresByType image/png         "access plus 1 year"
     ExpiresByType image/svg+xml     "access plus 1 year"
+    # HTML: que els navegadors (Safari sobretot) revalidin sempre
+    ExpiresByType text/html         "access plus 0 seconds"
     ExpiresByType text/css          "access plus 1 month"
     ExpiresByType application/javascript "access plus 1 month"
     ExpiresByType font/woff2        "access plus 1 year"
