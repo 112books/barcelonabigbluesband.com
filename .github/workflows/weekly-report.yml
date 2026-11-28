@@ -1,0 +1,53 @@
+name: Informe setmanal de tràfic
+
+# Dilluns a les 07:00 UTC (08:00/09:00 a Barcelona segons l'horari d'estiu)
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    env:
+      GC_ACCOUNT: barcelonabigbluesband
+      GSC_SITE: ${{ vars.GSC_SITE || 'sc-domain:barcelonabigbluesband.com' }}
+      GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+      GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+
+      - name: Instal·lar google-auth
+        run: pip install --quiet google-auth
+
+      - name: Generar informe
+        run: |
+          set -o pipefail
+          python3 scripts/weekly-report.py --out informe-setmanal.md | tee /tmp/informe.txt
+          echo "---" >> "$GITHUB_STEP_SUMMARY"
+          cat informe-setmanal.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Pujar l'informe com a artefacte
+        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4
+        with:
+          name: informe-setmanal
+          path: informe-setmanal.md
+          retention-days: 90
+
+      - name: Avisar per Telegram (opcional)
+        if: ${{ secrets.TELEGRAM_BOT_TOKEN != '' && secrets.TELEGRAM_CHAT_ID != '' }}
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 scripts/weekly-report.py --summary | head -c 3500 > /tmp/resum.txt
+          curl -sS --fail -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+            --data-urlencode chat_id="${TG_CHAT}" \
+            --data-urlencode text@/tmp/resum.txt > /dev/null

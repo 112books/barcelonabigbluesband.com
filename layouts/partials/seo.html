@@ -77,7 +77,7 @@
 <link rel="alternate" hreflang="x-default" href="{{ $xdefault }}">
 
 <!-- ═══ Favicon (versió = mtime perquè els navegadors no es quedin amb l'antic) ═══ -->
-{{- $favV := (os.Stat "static/images/favicon.svg").ModTime.Unix -}}
+{{- $favV := (os.Stat "static/images/favicon.ico").ModTime.Unix -}}
 <link rel="icon" href="{{ "images/favicon.ico" | relURL }}?v={{ $favV }}" sizes="any">
 <link rel="icon" href="{{ "images/favicon.svg" | relURL }}?v={{ $favV }}" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="96x96" href="{{ "images/favicon-96x96.png" | relURL }}?v={{ $favV }}">

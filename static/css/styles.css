@@ -1919,3 +1919,9 @@ button.back-link { background: none; border: 0; padding: 0; cursor: pointer; fon
 .bio-lineup__link:hover strong, .bio-lineup__link:focus-visible strong { text-decoration: underline; text-decoration-color: var(--c-accent-2); }
 .bio-lineup__icon { width: 20px; height: 20px; border-radius: 50%; display: inline-block; vertical-align: middle; }
 .bio-lineup__link:hover .bio-lineup__icon, .bio-lineup__link:focus-visible .bio-lineup__icon { filter: brightness(1.15); }
+
+/* Cròniques: galeria de fotos */
+.gig-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .8rem; margin: 1.6rem 0; }
+.gig-gallery__item { margin: 0; overflow: hidden; border-radius: 6px; background: var(--c-mid); }
+.gig-gallery__item img { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.prose img { max-width: 100%; height: auto; }

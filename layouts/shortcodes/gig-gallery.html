@@ -1,0 +1,21 @@
+{{- /* Galeria d'una crònica: inclou totes les fotos de static/images/galleries
+       el nom de les quals comenci pel prefix indicat (p. ex. "2026-06").
+       Ús: {{< gig-gallery "2026-06" >}}  ·  opcional: {{< gig-gallery "2026-06" "8" >}} */ -}}
+{{- $prefix := .Get 0 -}}
+{{- $max := .Get 1 | default "24" -}}
+{{- $files := readDir "static/images/galleries" -}}
+{{- $imgs := slice -}}
+{{- range $files -}}
+  {{- if and (not .IsDir) (hasPrefix .Name $prefix) (or (hasSuffix .Name ".jpg") (hasSuffix .Name ".jpeg") (hasSuffix .Name ".webp") (hasSuffix .Name ".png")) -}}
+    {{- $imgs = $imgs | append .Name -}}
+  {{- end -}}
+{{- end -}}
+{{- with $imgs }}
+<div class="gig-gallery">
+  {{- range first (int $max) . }}
+  <figure class="gig-gallery__item">
+    <img src="{{ printf "images/galleries/%s" . | relURL }}" alt="{{ $.Page.Title }}" loading="lazy" decoding="async">
+  </figure>
+  {{- end }}
+</div>
+{{- end }}
