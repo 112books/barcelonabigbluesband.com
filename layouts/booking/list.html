@@ -48,6 +48,11 @@
                   {{ end }}
                 </a>
                 {{ end }}
+                {{ with index hugo.Data.refs40 $m.id }}
+                <a class="booking-musician__icon booking-musician__icon--40" href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="{{ i18n "ref40_alt" | default "40 anys de blues a Barcelona" }}" title="{{ i18n "ref40_title" | default "Fitxa a 40 anys de blues a Barcelona" }}">
+                  <img src="{{ "images/40anys/logo-48.png" | relURL }}" width="48" height="48" alt="" loading="lazy" decoding="async">
+                </a>
+                {{ end }}
               </span>
               <span class="booking-musician__role">{{ index . (printf "role_%s" $.Lang) | default .role_en }}</span>
             </li>
