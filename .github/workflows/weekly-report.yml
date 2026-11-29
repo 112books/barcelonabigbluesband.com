@@ -26,8 +26,8 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Instal·lar google-auth
-        run: pip install --quiet google-auth
+      - name: Instal·lar google-auth i requests
+        run: pip install --quiet google-auth requests
 
       - name: Generar informe
         run: |
