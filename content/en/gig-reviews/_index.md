@@ -1,6 +1,7 @@
 ---
 title: "Gig reviews"
 translationKey: "chronicles"
+type: "chronicles"
 description: "Write-ups of Barcelona Big Blues Band shows: venues, festivals and studio sessions, with photos by Joan Linux."
 ---
 

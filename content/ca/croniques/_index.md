@@ -1,6 +1,7 @@
 ---
 title: "Cròniques"
 translationKey: "chronicles"
+type: "chronicles"
 description: "Cròniques dels concerts de la Barcelona Big Blues Band: sales, festivals i sessions d'estudi, amb fotos de Joan Linux."
 ---
 

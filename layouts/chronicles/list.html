@@ -1,0 +1,36 @@
+{{ define "main" }}
+<div class="page-wrap page-wrap--dark"{{ with .Params.bg }} style="--page-bg: url('{{ . | relURL }}')"{{ end }}>
+  <div class="page-inner">
+    <h1 class="page-title">{{ .Params.heading | default .Title }}</h1>
+
+    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+
+    {{ with .RegularPages }}
+    <h2 class="chronicles-subtitle">{{ i18n "chronicles_own" | default "Cròniques pròpies" }}</h2>
+    <div class="chronicles-list">
+      {{ range .ByDate.Reverse }}
+      <article class="chronicle-item">
+        <time class="chronicle-item__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+        <h3 class="chronicle-item__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{ with .Summary }}<p class="chronicle-item__summary">{{ . }}</p>{{ end }}
+      </article>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    {{ $all := hugo.Data.croniques.croniques }}
+    {{ if $all }}
+    <h2 class="chronicles-subtitle">{{ i18n "chronicles_archive" | default "Arxiu de cròniques" }}</h2>
+    <p class="chronicles-note">{{ i18n "chronicles_note" | default "Cròniques publicades al blog de Joan Linux, fotògraf de la banda des del 2011." }}</p>
+    <ul class="chronicle-index" role="list">
+      {{ range $all }}
+      <li class="chronicle-index__item">
+        <time datetime="{{ .date }}">{{ (time .date).Format "02/01/2006" }}</time>
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>
+      </li>
+      {{ end }}
+    </ul>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
