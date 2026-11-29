@@ -77,3 +77,37 @@ document.addEventListener('click', function(e) {
     }
   });
 })();
+
+/* Submenú del menú principal (Contacte → Premsa / Contractació) */
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.nav-item--has-children'));
+  if (!items.length) return;
+
+  function closeAll(except) {
+    items.forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove('is-open');
+      var b = li.querySelector('.nav-sub-toggle');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  items.forEach(function (li) {
+    var btn = li.querySelector('.nav-sub-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = li.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      closeAll(li);
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.nav-item--has-children')) closeAll(null);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAll(null);
+  });
+})();
+

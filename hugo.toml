@@ -148,12 +148,14 @@ baseURL = "https://barcelonabigbluesband.com/"
   name = "Press"
   url = "/en/press/"
   identifier = "press"
+  parent = "contact"
   weight = 7
 
 [[languages.en.menu.main]]
   name = "Booking"
   url = "/en/booking/"
   identifier = "booking"
+  parent = "contact"
   weight = 8
 
 [[languages.en.menu.main]]
@@ -208,12 +210,14 @@ baseURL = "https://barcelonabigbluesband.com/"
   name = "Premsa"
   url = "/ca/premsa/"
   identifier = "press"
+  parent = "contact"
   weight = 7
 
 [[languages.ca.menu.main]]
   name = "Contractació"
   url = "/ca/contractacio/"
   identifier = "booking"
+  parent = "contact"
   weight = 8
 
 [[languages.ca.menu.main]]
@@ -268,12 +272,14 @@ baseURL = "https://barcelonabigbluesband.com/"
   name = "Prensa"
   url = "/es/prensa/"
   identifier = "press"
+  parent = "contact"
   weight = 7
 
 [[languages.es.menu.main]]
   name = "Contratación"
   url = "/es/contratacion/"
   identifier = "booking"
+  parent = "contact"
   weight = 8
 
 [[languages.es.menu.main]]

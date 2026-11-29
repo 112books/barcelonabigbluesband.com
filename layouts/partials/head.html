@@ -8,9 +8,24 @@
     <nav class="main-nav" id="main-nav" aria-label="{{ i18n "nav_main" | default "Navegació principal" }}">
       <ul class="nav-list" role="list">
         {{ range site.Menus.main }}
+        {{- if .HasChildren }}
+        <li class="nav-item nav-item--has-children">
+          <a href="{{ .URL }}"{{ if eq $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a>
+          <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="sub-{{ .Identifier }}">
+            <span class="nav-sub-caret" aria-hidden="true">▾</span>
+            <span class="sr-only">{{ .Name }}</span>
+          </button>
+          <ul class="nav-sub" id="sub-{{ .Identifier }}" role="list">
+            {{ range .Children }}
+            <li><a href="{{ .URL }}"{{ if eq $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+            {{ end }}
+          </ul>
+        </li>
+        {{- else }}
         <li>
           <a href="{{ .URL }}"{{ if eq $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a>
         </li>
+        {{- end }}
         {{ end }}
       </ul>
       <!-- Selector idiomes dins el menú mòbil -->

@@ -1007,7 +1007,7 @@ button.back-link { background: none; border: 0; padding: 0; cursor: pointer; fon
 
 
 /* ── 16. RESPONSIVE ──────────────────────────────────────── */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   :root { --header-top-h: 70px; --header-h: 70px; --section-v: 4rem; }
 
   .nav-toggle { display: flex; }
@@ -1925,3 +1925,62 @@ button.back-link { background: none; border: 0; padding: 0; cursor: pointer; fon
 .gig-gallery__item { margin: 0; overflow: hidden; border-radius: 6px; background: var(--c-mid); }
 .gig-gallery__item img { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .prose img { max-width: 100%; height: auto; }
+
+/* ── Submenú del menú principal (Premsa i Contractació dins Contacte) ── */
+.nav-item--has-children { position: relative; display: flex; align-items: center; }
+.nav-sub-toggle { background: none; border: 0; color: inherit; cursor: pointer; padding: 0 .2rem; line-height: 1; display: inline-flex; align-items: center; }
+.nav-sub-caret { font-size: .62rem; opacity: .7; transition: transform var(--dur) var(--ease); }
+.nav-item--has-children.is-open .nav-sub-caret,
+.nav-item--has-children:hover .nav-sub-caret { opacity: 1; transform: rotate(180deg); }
+.nav-sub {
+  position: absolute; top: 100%; left: 0; min-width: 11rem;
+  list-style: none; margin: .35rem 0 0; padding: .35rem 0;
+  background: var(--c-dark); border: 1px solid rgba(255,255,255,.12); border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.45);
+  display: none; z-index: 910;
+}
+.nav-item--has-children:hover .nav-sub,
+.nav-item--has-children:focus-within .nav-sub,
+.nav-item--has-children.is-open .nav-sub { display: block; }
+.nav-sub a { display: block; padding: .5rem .9rem; font-size: .82rem; color: rgba(255,255,255,.85); white-space: nowrap; }
+.nav-sub a:hover, .nav-sub a[aria-current="page"] { color: var(--c-gold); background: rgba(255,255,255,.04); }
+.nav-item--has-children > a { padding-right: .1rem; }
+
+/* ── Selector d'idiomes compacte i diferenciat ───────────── */
+.header-top .lang-switcher {
+  display: inline-flex; align-items: center; gap: 0; flex-shrink: 0;
+  margin-left: .75rem; padding: 2px;
+  border: 1px solid rgba(255,255,255,.16); border-radius: 999px;
+  background: rgba(255,255,255,.05);
+}
+.header-top .lang-switcher a {
+  font-size: .62rem; letter-spacing: .06em; padding: .22rem .5rem;
+  border-radius: 999px; line-height: 1.6; color: rgba(255,255,255,.62);
+}
+.header-top .lang-switcher a:hover { color: #fff; }
+.header-top .lang-switcher a.active {
+  background: var(--c-gold); color: #14100c; font-weight: 700;
+}
+
+/* El logo no enllaça a cap menú: l'element Home és redundant en escriptori */
+@media (min-width: 1101px) {
+  .nav-list > li:first-child { display: none; }
+  .header-top { gap: 1rem; }
+  .nav-list a { padding: .4rem .6rem; }
+}
+@media (max-width: 1280px) and (min-width: 1101px) {
+  .nav-list a { font-size: .78rem; padding: .4rem .45rem; }
+  .logo-full { height: 62px; }
+}
+
+/* En mòbil/tablet el submenú es mostra desplegat dins del calaix */
+@media (max-width: 1100px) {
+  .nav-sub { position: static; display: block; border: 0; box-shadow: none; background: none; padding: 0 0 .4rem 1rem; margin: 0; }
+  .nav-sub a { padding: .55rem 0; font-size: .84rem; border-bottom: 1px solid rgba(255,255,255,.05); }
+  .nav-sub-toggle { display: none; }
+  .nav-item--has-children { display: block; }
+}
+
+
+/* La píndola d'idiomes no necessita el separador vertical antic */
+.header-top .lang-switcher--compact { border-left: 0; padding-left: 2px; }
