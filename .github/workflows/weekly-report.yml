@@ -17,6 +17,8 @@ jobs:
       GSC_SITE: ${{ vars.GSC_SITE || 'sc-domain:barcelonabigbluesband.com' }}
       GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
       GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
+      TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
@@ -30,9 +32,11 @@ jobs:
       - name: Generar informe
         run: |
           set -o pipefail
-          python3 scripts/weekly-report.py --out informe-setmanal.md | tee /tmp/informe.txt
-          echo "---" >> "$GITHUB_STEP_SUMMARY"
-          cat informe-setmanal.md >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/weekly-report.py --out informe-setmanal.md
+          {
+            echo "## Informe setmanal"
+            cat informe-setmanal.md
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Pujar l'informe com a artefacte
         uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4
@@ -42,10 +46,7 @@ jobs:
           retention-days: 90
 
       - name: Avisar per Telegram (opcional)
-        if: ${{ secrets.TELEGRAM_BOT_TOKEN != '' && secrets.TELEGRAM_CHAT_ID != '' }}
-        env:
-          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        if: ${{ env.TG_TOKEN != '' && env.TG_CHAT != '' }}
         run: |
           python3 scripts/weekly-report.py --summary | head -c 3500 > /tmp/resum.txt
           curl -sS --fail -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
