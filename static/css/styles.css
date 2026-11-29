@@ -1947,18 +1947,18 @@ button.back-link { background: none; border: 0; padding: 0; cursor: pointer; fon
 .nav-item--has-children > a { padding-right: .1rem; }
 
 /* ── Selector d'idiomes compacte i diferenciat ───────────── */
-.header-top .lang-switcher {
+.header-top > .lang-switcher--compact {
   display: inline-flex; align-items: center; gap: 0; flex-shrink: 0;
   margin-left: .75rem; padding: 2px;
   border: 1px solid rgba(255,255,255,.16); border-radius: 999px;
   background: rgba(255,255,255,.05);
 }
-.header-top .lang-switcher a {
+.header-top > .lang-switcher--compact a {
   font-size: .62rem; letter-spacing: .06em; padding: .22rem .5rem;
   border-radius: 999px; line-height: 1.6; color: rgba(255,255,255,.62);
 }
-.header-top .lang-switcher a:hover { color: #fff; }
-.header-top .lang-switcher a.active {
+.header-top > .lang-switcher--compact a:hover { color: #fff; }
+.header-top > .lang-switcher--compact a.active {
   background: var(--c-gold); color: #14100c; font-weight: 700;
 }
 
@@ -1983,4 +1983,9 @@ button.back-link { background: none; border: 0; padding: 0; cursor: pointer; fon
 
 
 /* La píndola d'idiomes no necessita el separador vertical antic */
-.header-top .lang-switcher--compact { border-left: 0; padding-left: 2px; }
+.header-top > .lang-switcher--compact { border-left: 0; padding-left: 2px; }
+
+/* Salvaguarda: el selector dins del calaix mòbil no s'ha de veure en escriptori */
+@media (min-width: 1101px) {
+  .main-nav .lang-switcher--mobile { display: none; }
+}
