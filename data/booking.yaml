@@ -74,22 +74,27 @@ lineup:
   role_en: Drums
 alumni:
 - name: Martí Elias
+  id: marti-elias
   role_ca: Bateria (formació 2017, web oficial)
   role_es: Batería (formación 2017, web oficial)
   role_en: Drums (2017 line-up, official website)
 - name: Anton Jarl
+  id: anton-jarl
   role_ca: Bateria (formació 2025)
   role_es: Batería (formación 2025)
   role_en: Drums (2025 line-up)
 - name: Pere Masafret
+  id: pere-masafret
   role_ca: Trombó (formacions anteriors, 2017)
   role_es: Trombón (formaciones anteriores, 2017)
   role_en: Trombone (earlier line-ups, 2017)
 - name: Igor Kossenkov
+  id: igor-kossenkov
   role_ca: Trombó (formacions anteriors, 2017)
   role_es: Trombón (formaciones anteriores, 2017)
   role_en: Trombone (earlier line-ups, 2017)
 - name: Artem Zhuliev
+  id: artem-zhuliev
   role_ca: Saxo tenor (formació 2017)
   role_es: Saxo tenor (formación 2017)
   role_en: Tenor sax (2017 line-up)
