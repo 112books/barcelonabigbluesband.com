@@ -5,13 +5,33 @@
 
     {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
 
-    {{ with .RegularPages }}
+    {{/* Les entrades no sempre estan traduïdes: es llisten les de tots els idiomes
+         (sobretot són fotografies), sense duplicar les que comparteixen translationKey. */}}
+    {{/* Primer les entrades en l'idioma actual; després, les que només existeixen
+         en un altre idioma. */}}
+    {{ $entries := .RegularPages }}
+    {{ $seen := slice }}
+    {{ range .RegularPages }}
+      {{ $seen = $seen | append (.Params.translationKey | default .RelPermalink) }}
+    {{ end }}
+    {{ range .AllTranslations }}
+      {{ if ne .Lang $.Lang }}
+        {{ range .RegularPages }}
+          {{ $key := .Params.translationKey | default .RelPermalink }}
+          {{ if not (in $seen $key) }}
+            {{ $entries = $entries | append . }}
+            {{ $seen = $seen | append $key }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ with $entries }}
     <h2 class="chronicles-subtitle">{{ i18n "chronicles_own" | default "Cròniques pròpies" }}</h2>
     <div class="chronicles-list">
-      {{ range .ByDate.Reverse }}
-      <article class="chronicle-item">
+      {{ range sort . "Date" "desc" }}
+      <article class="chronicle-item" lang="{{ .Lang }}">
         <time class="chronicle-item__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
-        <h3 class="chronicle-item__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <h3 class="chronicle-item__title"><a href="{{ .RelPermalink }}"{{ if ne .Lang $.Lang }} hreflang="{{ .Lang }}" lang="{{ .Lang }}"{{ end }}>{{ .Title }}</a>{{ if ne .Lang $.Lang }} <span class="chronicle-item__lang">{{ upper .Lang }}</span>{{ end }}</h3>
         {{ with .Summary }}<p class="chronicle-item__summary">{{ . }}</p>{{ end }}
       </article>
       {{ end }}
