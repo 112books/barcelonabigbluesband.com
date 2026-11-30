@@ -1999,6 +1999,12 @@ button.back-link { background: none; border: 0; padding: 0; cursor: pointer; fon
 .chronicle-item__title { font-family: var(--f-display); font-size: 1.05rem; font-weight: 400; margin: .2rem 0 .3rem; }
 .chronicle-item__title a { color: var(--c-ink); text-decoration: none; }
 .chronicle-item__title a:hover { color: var(--c-accent-2); }
+.chronicle-item__lang {
+  display: inline-block; margin-left: .4rem; padding: 0 .35rem;
+  font-family: var(--f-body, sans-serif); font-size: .62rem; letter-spacing: .08em;
+  text-transform: uppercase; vertical-align: middle;
+  border: 1px solid currentColor; border-radius: 3px; opacity: .55;
+}
 .chronicle-item__summary { font-size: .9rem; color: var(--c-muted); }
 .chronicle-index { list-style: none; display: grid; gap: .55rem; margin: 0; padding: 0; }
 .chronicle-index__item { display: flex; gap: .9rem; align-items: baseline; font-size: .92rem; border-bottom: 1px solid rgba(255,255,255,.06); padding-bottom: .55rem; }
