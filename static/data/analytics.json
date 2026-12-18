@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T10:10:06Z",
-  "generated": "2026-12-18T10:10:06Z",
+  "generated_at": "2026-12-18T20:52:41Z",
+  "generated": "2026-12-18T20:52:41Z",
   "period": {
     "start": "2025-11-13",
     "end": "2026-12-18"
@@ -987612,12 +987612,12 @@
     {
       "id": "Chrome",
       "name": "Chrome",
-      "count": 197
+      "count": 202
     },
     {
       "id": "Safari",
       "name": "Safari",
-      "count": 106
+      "count": 107
     },
     {
       "id": "Firefox",
@@ -987629,27 +987629,27 @@
     {
       "id": "Windows",
       "name": "Windows",
-      "count": 121
+      "count": 122
     },
     {
       "id": "macOS",
       "name": "macOS",
-      "count": 77
+      "count": 79
     },
     {
       "id": "iOS",
       "name": "iOS",
-      "count": 63
+      "count": 64
     },
     {
       "id": "Linux",
       "name": "Linux",
-      "count": 45
+      "count": 46
     },
     {
       "id": "Android",
       "name": "Android",
-      "count": 36
+      "count": 37
     },
     {
       "id": "Chrome OS",
@@ -987661,17 +987661,17 @@
     {
       "id": "phone",
       "name": "phone",
-      "count": 99
+      "count": 101
     },
     {
       "id": "tablet",
       "name": "tablet",
-      "count": 5
+      "count": 6
     },
     {
       "id": "desktop",
       "name": "desktop",
-      "count": 233
+      "count": 236
     },
     {
       "id": "desktophd",
@@ -987688,12 +987688,12 @@
     {
       "id": "ES",
       "name": "Spain",
-      "count": 188
+      "count": 192
     },
     {
       "id": "US",
       "name": "United States",
-      "count": 79
+      "count": 80
     },
     {
       "id": "DE",
@@ -987716,6 +987716,11 @@
       "count": 5
     },
     {
+      "id": "BD",
+      "name": "Bangladesh",
+      "count": 3
+    },
+    {
       "id": "CA",
       "name": "Canada",
       "count": 3
@@ -987728,11 +987733,6 @@
     {
       "id": "NO",
       "name": "Norway",
-      "count": 3
-    },
-    {
-      "id": "SE",
-      "name": "Sweden",
       "count": 3
     }
   ]
