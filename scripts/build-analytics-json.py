@@ -21,6 +21,7 @@ data = {
     "generated_at": datetime.now(timezone.utc).isoformat(),
     "period": {"start": start, "end": end},
     "hits_data":  load("/tmp/hits.json"),
+    "total_data": load("/tmp/total.json"),
     "browsers":   load("/tmp/browsers.json"),
     "systems":    load("/tmp/systems.json"),
     "sizes":      load("/tmp/sizes.json"),

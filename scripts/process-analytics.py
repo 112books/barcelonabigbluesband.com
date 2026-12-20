@@ -31,6 +31,7 @@ def main():
         sys.exit(1)
 
     hits_data = safe_get(raw, "hits_data") or raw
+    total_data = safe_get(raw, "total_data") or {}
     hits = safe_get(hits_data, "hits") or []
 
     def extract_stats(obj, key):
@@ -69,6 +70,9 @@ def main():
         by_section[section] = by_section.get(section, 0) + count
 
     total = sum(h.get("count", 0) for h in hits) if hits else 0
+    _total_api = safe_get(total_data, "total")
+    if _total_api:
+        total = int(_total_api)
 
     output = {
         "generated_at": datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),

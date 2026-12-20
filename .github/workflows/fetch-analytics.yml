@@ -44,6 +44,7 @@ jobs:
           echo "Obtenint dades del ${START} al ${END}..."
 
           echo "$(fetch_json "${BASE}/stats/hits?start=${START}&end=${END}&limit=100")"      > /tmp/hits.json
+          echo "$(fetch_json "${BASE}/stats/total?start=${START}&end=${END}")"      > /tmp/total.json
           echo "$(fetch_json "${BASE}/stats/browsers?start=${START}&end=${END}&limit=10")"   > /tmp/browsers.json
           echo "$(fetch_json "${BASE}/stats/systems?start=${START}&end=${END}&limit=10")"    > /tmp/systems.json
           echo "$(fetch_json "${BASE}/stats/sizes?start=${START}&end=${END}&limit=10")"      > /tmp/sizes.json
