@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T06:43:40Z",
-  "generated": "2026-12-23T06:43:40Z",
+  "generated_at": "2026-12-23T14:29:37Z",
+  "generated": "2026-12-23T14:29:37Z",
   "period": {
     "start": "2025-11-18",
     "end": "2026-12-23"
@@ -1047847,12 +1047847,12 @@
     {
       "id": "Chrome",
       "name": "Chrome",
-      "count": 234
+      "count": 240
     },
     {
       "id": "Safari",
       "name": "Safari",
-      "count": 118
+      "count": 119
     },
     {
       "id": "Firefox",
@@ -1047864,12 +1047864,12 @@
     {
       "id": "Windows",
       "name": "Windows",
-      "count": 136
+      "count": 139
     },
     {
       "id": "macOS",
       "name": "macOS",
-      "count": 83
+      "count": 84
     },
     {
       "id": "iOS",
@@ -1047879,12 +1047879,12 @@
     {
       "id": "Linux",
       "name": "Linux",
-      "count": 52
+      "count": 53
     },
     {
       "id": "Android",
       "name": "Android",
-      "count": 49
+      "count": 51
     },
     {
       "id": "Chrome OS",
@@ -1047896,17 +1047896,17 @@
     {
       "id": "phone",
       "name": "phone",
-      "count": 118
+      "count": 120
     },
     {
       "id": "tablet",
       "name": "tablet",
-      "count": 8
+      "count": 9
     },
     {
       "id": "desktop",
       "name": "desktop",
-      "count": 258
+      "count": 262
     },
     {
       "id": "desktophd",
@@ -1047923,12 +1047923,12 @@
     {
       "id": "ES",
       "name": "Spain",
-      "count": 219
+      "count": 221
     },
     {
       "id": "US",
       "name": "United States",
-      "count": 87
+      "count": 90
     },
     {
       "id": "DE",
@@ -1047938,17 +1047938,17 @@
     {
       "id": "CH",
       "name": "Switzerland",
-      "count": 9
+      "count": 10
+    },
+    {
+      "id": "FR",
+      "name": "France",
+      "count": 7
     },
     {
       "id": "IT",
       "name": "Italy",
       "count": 7
-    },
-    {
-      "id": "FR",
-      "name": "France",
-      "count": 6
     },
     {
       "id": "CA",
